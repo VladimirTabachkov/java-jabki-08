@@ -1,6 +1,7 @@
 import org.junit.jupiter.api.Assertions;
 import org.junit.Test;
 import java.util.ArrayList;
+import java.util.List;
 
 public class MainTest {
 
@@ -52,4 +53,15 @@ public class MainTest {
         Assertions.assertEquals(30, Main.sumEvenElements(alInt));
     }
 
+    @Test
+    public void createListWithFilter() {
+        List<String> list = new ArrayList<>() {{
+            add("Ватикан");
+            add("Будапешт");
+            add("Берлин");
+            add("Афины");
+            add("Амстердам");
+        }};
+        Assertions.assertEquals("[Афины, Амстердам]", Main.createListWithFilter(list, "А").toString());
+    }
 }
