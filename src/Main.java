@@ -10,94 +10,78 @@ public class Main {
          * Вывести список
          * Создайте список из 5 целых чисел. Выведите его элементы через пробел.
          */
-        List<Integer> List = new ArrayList<Integer>();
-        List.add(5);
-        List.add(7);
-        List.add(9);
-        List.add(40);
-        List.add(7);
-        List.add(7);
-        List.add(7);
-        List.add(7);
-        List.add(7);
-        List.add(7);
-        List.add(50);
-        printListWithSeparator (List, " ");
+        List<Integer> listInt = new ArrayList<>(List.of(5, 7, 9, 40, 7, 7, 7, 7, 7, 7, 50));
+        printListWithSeparator (listInt, " ");
 
         /**
          * Доступ по индексу
          * Выведите третий элемент списка
          */
-        System.out.printf("Третий элемент из списка равен: %s\n", List.get(2));
+        System.out.printf("Третий элемент из списка равен: %s\n", listInt.get(2));
 
         /**
          * Удаление элемента
          * Удалите второй элемент списка и выведите оставшиеся
          */
-        List.remove(1);
-        printListWithSeparator (List, " ");
+        listInt.remove(1);
+        printListWithSeparator (listInt, " ");
 
         /**
          * Сумма элементов
          * Найдите сумму всех чисел в списке
          */
-        System.out.println("Cумма всех чисел в списке = " + sumListElements(List, 1));
+        System.out.println("Cумма всех чисел в списке = " + sumListElements(listInt, 1));
 
         /**
          * Подсчёт количества
          * Подсчитайте, сколько раз в списке встречается число 7
          */
-        System.out.printf("Число 7 встречается в списке %s раз\n", findCountOfValue(List, 7));
+        System.out.printf("Число 7 встречается в списке %s раз\n", findCountOfValue(listInt, 7));
 
         /**
          * Поиск элемента
          * Проверьте, содержится ли число 42 в списке
          */
-        System.out.println("Содержится ли число 42 в списке: " + List.contains(42));
+        System.out.println("Содержится ли число 42 в списке: " + listInt.contains(42));
 
         /**
          * Минимум и максимум
          * Найдите и выведите минимальное и максимальное число в списке
          */
-        System.out.printf("Минимальное число в списке = %s; максимальное = %s\n", Collections.min(List), Collections.max(List));
+        System.out.printf("Минимальное число в списке = %s; максимальное = %s\n", Collections.min(listInt), Collections.max(listInt));
 
         /**
          * Удалить все чётные числа
          * Удалите из списка все числа, делящиеся на 2.
          */
-        List.removeIf(element -> element % 2 == 0);
+        listInt.removeIf(element -> element % 2 == 0);
+        System.out.print("Cписок после удаления: ");
+        printListWithSeparator (listInt, ",");
 
         /**
          * Создание списка из массива
          * Создайте список из массива int[] arr = {1, 2, 3, 4}.
          */
         int[] arr = {1, 2, 3, 4};
-        List<Integer> List2 = new ArrayList<>(Arrays.stream(arr).boxed().toList());
-        printListWithSeparator (List2, ",");
+        List<Integer> integerList = new ArrayList<>(Arrays.stream(arr).boxed().toList());
+        printListWithSeparator (integerList, ",");
 
         /**
          * Количество элементов > N
          * Найдите количество элементов, больше чем число N
          */
         int N = 2;
-        System.out.printf("Количество элементов, больше чем %s = %s\n", N, countOfMaxValue(List2, N));
+        System.out.printf("Количество элементов, больше чем %s = %s\n", N, countOfMaxValue(integerList, N));
 
         /**
          * Создание списка строк и фильтрация
          * Создайте список строк. Выведите строки, длина которых больше 5
          */
-        List<String> lstString = new ArrayList<>() {{
-            add("Король");
-            add("Ферзь");
-            add("Ладья");
-            add("Слон");
-            add("Конь");
-            add("Пешка");
-        }};
+        List<String> stringList = new ArrayList<>(List.of("Король", "Ферзь", "Ладья", "Слон", "Конь", "Пешка"));
         System.out.print("Строки, длина которых больше 5: ");
-        for (String str : lstString) {
+        for (String str : stringList) {
             if (str.length() > 5) {
-                System.out.print(str+" ");
+                System.out.print(str + " ");
             }
         }
         System.out.println();
@@ -106,56 +90,40 @@ public class Main {
          * Инвертировать список
          * Напишите метод, который возвращает список в обратном порядке
          */
-        reverseList(lstString);
+        reverseList(stringList);
         System.out.print("Инвертированный список: ");
-        printListWithSeparator (lstString, ",");
+        printListWithSeparator (stringList, ",");
 
         /**
          * Объединение двух списков без дубликатов
          * Даны два списка. Объедините их в один, не добавляя повторы
          */
-        List<String> list1 = new ArrayList<>() {{
-            add("Вена");
-            add("Брюссель");
-            add("Минск");
-            add("София");
-            add("Ватикан");
-            add("Будапешт");
-            add("Берлин");
-            add("Афины");
-            add("Амстердам");
-        }};
+        List<String> listString1 = new ArrayList<>(List.of("Вена", "Брюссель", "Минск", "София", "Ватикан", "Будапешт", "Берлин", "Афины", "Амстердам"));
+        List<String> listString2 = new ArrayList<>(List.of("Минск", "Берлин", "Копенгаген", "Афины", "Мадрид"));
 
-        List<String> list2 = new ArrayList<>() {{
-            add("Минск");
-            add("Берлин");
-            add("Копенгаген");
-            add("Афины");
-            add("Мадрид");
-        }};
         List<String> listResult = new ArrayList<>();
-        for (String str : list1) {
+        for (String str : listString1) {
             if (!listResult.contains(str)) {
                 listResult.add(str);
             }
         }
-        for (String str : list2) {
+        for (String str : listString2) {
             if (!listResult.contains(str)) {
                 listResult.add(str);
             }
         }
         System.out.print("Первый список: ");
-        printListWithSeparator (list1, ",");
+        printListWithSeparator (listString1, ",");
         System.out.print("Второй список: ");
-        printListWithSeparator (list2, ",");
+        printListWithSeparator (listString2, ",");
         System.out.print("Объединённый список: ");
         printListWithSeparator (listResult, ",");
 
         /**
          * Сумма только нечётных чисел
-         * Считайте List<Integer> и посчитайте сумму только нечётных чисел
+         * Считайте listInt<Integer> и посчитайте сумму только нечётных чисел
          */
-        System.out.printf("Сумма нечётных чисел = %s \n", sumEvenElements(List2));
+        System.out.printf("Сумма нечётных чисел = %s \n", sumEvenElements(integerList));
 
         /**
          * Фильтр по первой букве
@@ -171,13 +139,13 @@ public class Main {
             if (i < list.size() - 1) {
                 System.out.print(list.get(i) + separator);
             } else {
-                System.out.print(list.get(i)+"\n");
+                System.out.print(list.get(i) + "\n");
             }
         }
     }
 
-    public static int sumListElements(List<Integer> list, int divider) {
-        int sum = 0;
+    public static long sumListElements(List<Integer> list, int divider) {
+        long sum = 0;
         for (int i : list) {
             if (i % divider == 0) {
                 sum += i;
@@ -187,13 +155,15 @@ public class Main {
     }
 
     public static int findCountOfValue(List<Integer> list, int value) {
-        int count = 0;
+    /**    int count = 0;
         for (int i : list) {
             if (i == value) {
                 count++;
             }
         }
         return count;
+     */
+        return Collections.frequency(list, value);
     }
 
     public static int countOfMaxValue(List<Integer> list, int n) {
